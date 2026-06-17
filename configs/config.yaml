@@ -1,0 +1,66 @@
+project:
+  name: fetal-ultrasound-ldm-controlnet
+  seed: 42
+
+paths:
+  data_root: ./data
+  images_dir: ./data/Images
+  csv_path: ./data/FETAL_PLANES_DB_data.csv
+  edge_maps_dir: ./data/edge_maps
+  synthetic_dir: ./synthetic/fetal_abdomen
+  controlnet_ckpt: ./checkpoints/controlnet
+  classifier_ckpt: ./checkpoints/classifier
+  results_dir: ./results
+
+classes:
+  names:
+    - "Fetal Abdomen"
+    - "Fetal Brain"
+    - "Fetal Femur"
+    - "Fetal Thorax"
+    - "Maternal Cervix"
+    - "Other"
+  minority: "Fetal Abdomen"
+  num_classes: 6
+
+ldm:
+  base_model: runwayml/stable-diffusion-v1-5
+  controlnet_base: lllyasviel/sd-controlnet-hed
+  image_size: 512
+  timesteps: 1000
+
+controlnet_training:
+  learning_rate: 1.0e-5
+  train_batch_size: 4
+  num_train_epochs: 10
+  mixed_precision: fp16
+  gradient_accumulation_steps: 4
+  checkpointing_steps: 500
+  validation_steps: 100
+
+generation:
+  target_count: 500
+  ssim_threshold: 0.70
+  num_inference_steps: 50
+  guidance_scale: 7.5
+  prompt: "ultrasound image of fetal abdomen, medical imaging, grayscale, high quality, anatomical"
+  negative_prompt: "low quality, blurry, artifact, distorted"
+
+classifier:
+  model: resnet50
+  num_classes: 6
+  image_size: 224
+  num_epochs: 30
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  batch_size: 32
+  num_workers: 4
+
+augmentation:
+  flip_prob: 0.5
+  rotation_degrees: 15
+  brightness_jitter: 0.2
+
+evaluation:
+  ssim_win_size: 11
+  fid_batch_size: 64

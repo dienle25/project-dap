@@ -1,0 +1,61 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+pip-wheel-metadata/
+
+# ── Environment ────────────────────────────────────────────
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# ── Data & Large Binaries (too large for git) ──────────────
+data/Images/
+data/edge_maps/
+synthetic/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+
+# ── Hugging Face model cache ───────────────────────────────
+.cache/
+
+# ── Results (optional — commit tables but not figures) ─────
+results/figures/
+results/logs/
+# results/tables/   ← keep commented to commit JSON/CSV results
+
+# ── Jupyter ────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── IDE ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Experiment tracking ────────────────────────────────────
+wandb/
+runs/
+mlruns/
+*.log
