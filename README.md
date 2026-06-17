@@ -81,23 +81,7 @@ A ResNet-50 classifier fine-tuned on the augmented set achieves a **macro-averag
 
 ---
 
-## Requirements
 
-### Hardware
-| Component | Minimum | Recommended |
-|-----------|---------|-------------|
-| GPU VRAM  | 8 GB    | ≥ 16 GB (A100 / RTX 3090+) |
-| RAM       | 16 GB   | 32 GB |
-| Storage   | 20 GB   | 50 GB (model caches included) |
-
-> **Note:** ControlNet fine-tuning with batch_size=4 requires ~14 GB VRAM. On smaller GPUs, reduce `controlnet_training.train_batch_size` to 1–2 in `configs/config.yaml`.
-
-### Software
-- Python 3.10+
-- CUDA 11.8+ (for GPU acceleration)
-- See `requirements.txt` for full Python dependency list
-
----
 
 ## Installation
 
@@ -245,27 +229,7 @@ print_results_tables(results)
 
 ---
 
-## Results
 
-### Table II — Classification Performance on FETAL PLANES DB Test Set (%)
-
-| Method   | Acc  | Macro-P | Macro-R | Macro-F1 |
-|----------|-----:|--------:|--------:|---------:|
-| Baseline | 83.6 |    79.4 |    72.4 |     75.8 |
-| Trad. Aug. | 86.2 |  82.1 |    76.5 |     79.3 |
-| **Proposed** | **89.1** | **85.0** | **81.6** | **83.2** |
-
-### Table III — Fetal Abdomen Per-Class Metrics and Synthesis Quality
-
-| Method   |    P |    R |   F1 |  SSIM |  FID |
-|----------|-----:|-----:|-----:|------:|-----:|
-| Baseline | 68.4 | 55.2 | 61.1 |    —  |    — |
-| Trad. Aug. | 72.8 | 62.1 | 67.0 | —   |    — |
-| **Proposed** | **77.9** | **71.4** | **74.5** | **0.821** | **28.4** |
-
-> **Note:** Actual results may vary ±2% due to random seed and hardware differences. Run `python main.py --help` for available options. The actual results from your run are saved in `results/tables/results.json`.
-
----
 
 ## Project Structure
 
@@ -365,6 +329,3 @@ This work uses:
 
 ---
 
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
